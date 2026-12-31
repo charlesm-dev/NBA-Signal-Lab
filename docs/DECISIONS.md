@@ -20,6 +20,7 @@ Significant decisions and their rationale, newest decisions appended at the end.
 | 012 | Django control plane does not gate M1 | AGREED |
 | 013 | Documentation structure | AGREED |
 | 014 | NBA.com via `nba_api`, private use only; no public demo | AGREED |
+| 015 | Python tooling: uv, Python 3.14, pytest, ruff | AGREED |
 
 ---
 
@@ -127,3 +128,14 @@ Significant decisions and their rationale, newest decisions appended at the end.
   - Any cloud deployment (Stage 19) is private and access-restricted. Data is fetched from the developer's machine, because stats.nba.com reportedly blocks cloud IPs.
 - **Alternatives:** BALLDONTLIE (public demo possible; costs money; one season of play-by-play) is the fallback if `nba_api` becomes unusable or the goals change. Sportradar, Basketball-Reference and the NBA.com live CDN were rejected. Kaggle datasets derived from NBA.com carry the same private-use limits.
 - **Consequences:** Free, with many seasons of play-by-play. The adapter must cope with an unofficial, undocumented API that can change without notice, which is good practice for the adapter pattern. The full source comparison goes in `docs/DATA_SOURCES.md` (Stage 2, Task 6).
+
+## ADR-015 — Python tooling: uv, Python 3.14, pytest, ruff
+
+- **Status:** AGREED (2026-10-29)
+- **Context:** The project needs one tool to manage the Python version, packages and a virtual environment, plus a test runner and a linter. The developer is new to Python and knows npm from JavaScript.
+- **Decision:** Use **uv** for Python versions, packages and the virtual environment. Use **Python 3.14**. Use **pytest** for tests and **ruff** for linting and formatting. Type checking (mypy) is added at Stage 3.
+- **Why uv:** It replaces several tools (pip, venv, pyenv) with one fast one, like npm and nvm combined. `pyproject.toml` lists the dependencies and `uv.lock` records the exact versions, so a fresh clone or a CI run installs exactly the same packages. `.python-version` pins the Python version.
+- **Why 3.14, not 3.15:** `uv init` first picked 3.15 because it was newest on the machine. 3.15 is brand new, and packages like numpy, which `nba_api` needs, may not fully support it yet. 3.14 is mature and already installed. The version is pinned in `.python-version` and `requires-python`.
+- **Why pytest and ruff:** pytest is the standard Python test runner. ruff is one fast tool that does linting and formatting, like ESLint and Prettier together.
+- **Alternatives:** pip + venv (works, but no lockfile and more manual steps); Poetry (also has a lockfile, but slower and more complex); pyenv for versions (a separate tool uv already covers).
+- **Consequences:** One tool and one lockfile for everyone, including CI later. Everyone needs uv installed. `httpx` is not added yet because `nba_api` already makes the web requests; add it only if a real need appears.
