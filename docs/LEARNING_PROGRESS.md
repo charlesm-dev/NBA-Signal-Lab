@@ -80,5 +80,6 @@ Concepts the project will teach, grouped by the stage where they first matter. A
 
 Short, dated entries recording what was learned or demonstrated, newest first.
 
+- **2026-12-30:** Stage 2 Task 2. Developer set up the project with uv and ran `uv add` for packages. Claude drafted ADR-015, so it is not evidence of understanding yet. Level changes proposed below, awaiting developer confirmation.
 - **2026-10-17:** Stage 2 Task 1. Learned what "private, non-commercial use" allows (local use, public code, no public display or raw-data redistribution) and how terms of use drive architecture (data stays local; synthetic CI fixtures).
 - **2026-10-16:** Project setup (Stage 1). No implementation yet. Baseline recorded from self-report.

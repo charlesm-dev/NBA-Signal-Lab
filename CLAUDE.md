@@ -21,10 +21,16 @@ Python · Django + DRF · FastAPI + Pydantic · PostgreSQL. Everything else is c
 - To change a boundary or a FIXED decision: discuss it first, then add a superseding ADR in docs/DECISIONS.md before writing code.
 
 ## Commands
-None yet. Add commands here as tooling is established; never guess them.
+- Install/sync: `uv sync`
+- Run a script: `uv run python <file>`
+- Tests: `uv run pytest`
+- Lint: `uv run ruff check .`
+- Format check: `uv run ruff format --check .`
+- Add a package: `uv add <pkg>` (dev tool: `uv add --dev <pkg>`)
+- More commands are added here as tooling is established; never guess them.
 
 ## Conventions
-- Python version, dependency manager, linter and type checker are decided when the first code lands (Stage 2). Record them here and in ARCHITECTURE.md.
+- Python 3.14, managed with uv; pytest for tests; ruff for lint and format (ADR-015). Type checking (mypy) is added at Stage 3.
 - Use type hints on public functions. Raise explicit errors (no bare `except`). Never drop data silently: unknown events and malformed payloads are surfaced, not skipped.
 - Commits are small and descriptive. Branch + PR once the GitHub remote exists.
 

@@ -4,12 +4,15 @@ Read the **Current state** block at the start of every session. Entries below it
 
 ## Current state
 
-- **Stage:** 2 (Data feasibility spike) — in progress. Task 1 (source research) done.
+- **Stage:** 2 (Data feasibility spike) — in progress. Tasks 1 and 2 done.
 - **Milestone:** none reached
-- **Implemented code:** none
-- **Data source:** NBA.com via `nba_api`, private use only, no public demo (ADR-014)
+- **Implemented code:** none beyond the `uv init` placeholder (`src/nba_signal_lab/__init__.py`). No real code, no tests yet.
+- **Tooling (ADR-015):** uv 0.13.1, Python 3.14.7, `nba_api` 1.12.0, pytest 9.2.0, ruff 0.17.3. Verified 2026-12-30: `uv run ruff check .` and `uv run ruff format --check .` pass; `uv run pytest` exits 5 (no tests collected, expected).
+- **Data source:** NBA.com via `nba_api`, private use only, no public demo (ADR-014). Nothing has been downloaded yet; `data/` does not exist.
+- **Git:** `main` is one commit ahead of `origin/main` (`4e47cff`, ADR-015 — not pushed).
 - **Blockers:** none
-- **Next task:** Stage 2 Task 2. The developer installs uv, sets up the Python project (Python 3.14, `httpx`/`nba_api`, `pytest`, `ruff`), and records the tooling ADR. Remaining Stage 2 tasks: 3 fetch one game, 4 explore and reconcile the score, 5 offline smoke test with synthetic fixture, 6 write `docs/DATA_SOURCES.md`, then `/verify-stage 2`.
+- **Next task:** Stage 2 Task 3. The developer writes `spikes/fetch_game.py` to download one completed game (box score + play-by-play) with `nba_api` into gitignored `data/raw/`, with a timeout, delays between requests, a saved retrieved-at time and the game ID. Needs `/stage-kickoff` detail first: pick the game, choose the endpoints, check current `nba_api` endpoint names.
+- **Remaining after Task 3:** 4 explore data and reconcile the score, 5 offline test with a synthetic fixture, 6 write `docs/DATA_SOURCES.md` and the remaining ADRs, then `/verify-stage 2`.
 
 ## Stage 1 checklist
 
@@ -26,6 +29,23 @@ From [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) Stage 1, adapted by ADR-01
 - [x] **Developer** confirmed handoff content incorporated; `docs/archive/` deleted (originals remain in git history, commit `241bf34`)
 
 ## Log
+
+### 2026-12-30 — Stage 2, Task 2 closed; re-orientation
+
+**Done**
+- Python project created and committed (`8324570`): `pyproject.toml`, `uv.lock`, `.python-version`, `src/`.
+- ADR-015 (tooling) added and committed (`4e47cff`). Claude drafted it at the developer's request, from the questions asked earlier.
+- Claude re-explained the project, requirements, architecture and technology purposes in plain terms after a long break.
+
+**Verified:** see Current state (ruff passes; pytest exits 5 with no tests). `8324570` pushed to GitHub (developer's `git push` output); `4e47cff` is not pushed.
+
+**Decisions:** ADR-015. Python 3.15 was rejected in favor of 3.14: `uv init` had picked 3.15, a very new release some packages (numpy, needed by `nba_api`) may not fully support. `httpx` deferred because `nba_api` already makes the HTTP requests. Not tested here: whether 3.15 would actually have failed.
+
+**Open issues**
+- About 10 weeks passed between sessions. The 2-month target (from 2026-10-16) is effectively used up with only Stage 2's setup done. The developer should restate weekly hours so the schedule can be reset; M1 is likely the realistic target.
+- Tool and package versions were last checked in October. Re-check `nba_api` endpoint names before Task 3.
+- Still open from earlier: the MVP scope in the developer's own words; local git author name differs from the GitHub username.
+- The `/stage-kickoff`, `/review-my-code`, `/verify-stage` skills were not registered in the earlier session. `/wrap-session` loaded in this one, so the rest probably load too, unverified.
 
 ### 2026-10-17 — Stage 2, Task 1: source research and decision
 
